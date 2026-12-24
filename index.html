@@ -186,6 +186,17 @@ button,.go{font:600 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:inherit
 #pairimg{display:block;height:clamp(90px,18svh,170px);margin:3.5svh auto 0}
 </style>
 <section class="when pg" id="phongbi"><h2>Nèo cần hì Chỉ mở</h2><p class="sub">Mở hết nha ní, hong có khiêm tốn.</p><div class="envs" id="envs"></div><img id="pairimg" alt="Cục Dzèng và Cục Dzàng quàng chung một chiếc khăn đỏ"></section>
+<style>
+/* Safari iPhone: thanh địa chỉ nổi, mỗi trang phủ luôn phần phía sau nó */
+:root{--x:0px}
+@media(pointer:coarse){:root{--full:max(100lvh,100svh + 96px);--x:calc(var(--full) - 100svh)}
+.pg{min-height:var(--full)}.hero{height:var(--full);background:#4a1524}#cv{height:calc(100% - var(--x))}
+.dock{bottom:calc(16px + var(--x))}.down{bottom:calc(8px + var(--x))}
+.mail{padding-bottom:calc(64px + var(--x))}.wall{padding-bottom:calc(58px + var(--x))}.when{padding-bottom:calc(20px + var(--x))}
+.note{top:calc(50% - var(--x)/2)}#big{padding-bottom:var(--x)}
+.gift{bottom:auto;height:var(--full)}.gift::after{height:calc(27% + var(--x)*.8)}#hint{bottom:calc(max(22px,4svh) + var(--x))}#box{bottom:calc(13svh + var(--x))}.gift .moon,#santa{top:40svh}}
+html.goi,html.goi body{background:#0a2c24}html.goi .pg{visibility:hidden}
+</style>
 <nav id="dots" class="off" aria-label="Các trang"><a href="#hero" aria-label="Cây thông"></a><a href="#thu" aria-label="Thư"></a><a href="#anh" aria-label="Ảnh"></a><a href="#phongbi" aria-label="Phong bì"></a></nav>
 
 <script>{
@@ -294,7 +305,7 @@ c.globalCompositeOperation='source-over';c.fillStyle='#fff';
 for(const q of snow){if(!calm){q.y+=(.0005+.0004*q.z)*step;if(q.y>1.02){q.y=-.02;q.x=R()}}c.globalAlpha=.35+.2*q.z/2;c.beginPath();c.arc(q.x*W+Math.sin(s*.7+q.p)*14,q.y*H,q.z,0,TAU);c.fill()}
 c.globalAlpha=1}
 
-function size(){const w=hero.clientWidth,h=hero.clientHeight;if(!w||w===W&&h===H)return;W=w;H=h;U=Math.min(W,H*.72);const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;paint()}
+function size(){const w=hero.clientWidth,h=cv.clientHeight;if(!w||w===W&&h===H)return;W=w;H=h;U=Math.min(W,H*.72);const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;paint()}
 const ro=new ResizeObserver(size);ro.observe(hero);size();
 const io=new IntersectionObserver(([x])=>{const was=live;live=x.isIntersecting;if(live&&!was)requestAnimationFrame(frame)});io.observe(hero);
 requestAnimationFrame(frame);
@@ -313,7 +324,7 @@ const tone=m=>{try{if(!ac)wake();ping(m,ac.currentTime+.02,.14,1.1);ping(m+4,ac.
 document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.suspend():ac.resume())?.catch?.(()=>{})});
 
 const YAP=['Á, nhột ọ!','Xích dô xíu, lạnh ọ.','Cây này Ẻm thắp mỏi tay lun đó nha.','Chọt quài, mỏi tay chưa?','Nhảy cho Chỉ coi nè!','Hết quà gòi, hong giấu gì nữa âu. Xuống đọc thư i.'];
-const speak=x=>{const o=$('speech');o.textContent=x;o.style.bottom=H-.842*H+Math.min(W*.27,H*.15,132)*1.3+'px';o.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>o.classList.remove('on'),2600)};
+const speak=x=>{const o=$('speech');o.textContent=x;o.style.bottom=hero.clientHeight-.842*H+Math.min(W*.27,H*.15,132)*1.3+'px';o.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>o.classList.remove('on'),2600)};
 const begin=()=>{told=false;$('speech').classList.remove('on');mode='run';hero.dataset.m='run';T0=performance.now()/1000;said=-1;met=false;sparks=[];music()};
 $('start').onclick=begin;$('again').onclick=begin;
 $('mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('mute').textContent=muted?'Bật nhạc':'Tắt nhạc';$('mute').setAttribute('aria-pressed',muted)};
@@ -321,7 +332,7 @@ hero.addEventListener('click',ev=>{if(ev.target.closest('button,a'))return;const
 
 /* Hộp quà */
 const gift=$('gift'),box=$('box'),HC=['#ffcf6a','#ff6b62','#9be3d8','#fff1d6'],qd=(a,b,d,t)=>(1-t)**2*a+2*t*(1-t)*b+t*t*d;
-$('gz').setAttribute('href',iA.src);gift.hidden=false;document.documentElement.style.overflow='hidden';
+$('gz').setAttribute('href',iA.src);gift.hidden=false;document.documentElement.style.overflow='hidden';document.documentElement.classList.add('goi');
 $('lb').innerHTML=Array.from({length:14},(_,i)=>{const h=i<7?0:1,t=(i%7+.5)/7;return`<i style="left:${50*(h+t)}%;top:${qd(h?30:14,96,h?14:30,t)}px;background:${HC[i%4]};animation-delay:${-i*.5}s"></i>`}).join('');
 $('pop').innerHTML=Array.from({length:60},(_,i)=>{const a=-Math.PI*(.08+.84*R()),q=160+R()*420;return`<i style="--w:${7+R()*11}px;--c:${HC[i%4]};--b:${i%3?'3px':'50%'};--x:${Math.cos(a)*q}px;--y:${Math.sin(a)*q}px;--r:${R()*900-450}deg"></i>`}).join('');
 const OUCH=['Ui! Ai lắc dọ?','Nhẹ tay hoi, trong này chật lắm ọ.','Ủa, Cục Dzàng hả? Mở cho Ẻm ra dới!','Ra gòi nè!'];
@@ -329,7 +340,7 @@ let pk=0,cool=0,drag=null,bx=0,by0=0,vx=0,vy=0,wob=0,wv=0,gone=false;
 const poke=()=>{const n=performance.now();if(gone||gift.classList.contains('fly')||n<cool)return;cool=n+650;wv+=(R()<.5?-1:1)*7;tone(72+pk*4);const o=$('talk');o.textContent=OUCH[pk];o.classList.add('on');pk++;
 $('hint').textContent=['','Lắc thêm cái nữa coi','Có tiếng ai trong đó á','Chạm thêm cái nữa là mở',''][pk];
 if(pk===3)gift.classList.add('peek');
-if(pk===4){gone=true;gift.classList.remove('peek');gift.classList.add('open');[84,88,91,96].forEach((m,i)=>setTimeout(()=>tone(m),i*110));
+if(pk===4){gone=true;gift.classList.remove('peek');gift.classList.add('open');document.documentElement.classList.remove('goi');[84,88,91,96].forEach((m,i)=>setTimeout(()=>tone(m),i*110));
 setTimeout(()=>{gift.hidden=true;document.documentElement.style.overflow='';$('start').focus({preventScroll:true})},1750)}};
 box.onpointerdown=e=>{drag={x:e.clientX-bx,y:e.clientY-by0,d:0,far:0,lx:e.clientX,ly:e.clientY};try{box.setPointerCapture(e.pointerId)}catch{}};
 box.onpointermove=e=>{if(!drag)return;const q=Math.hypot(e.clientX-drag.lx,e.clientY-drag.ly);wv+=(e.clientX-drag.lx)*.05;drag.d+=q;drag.far+=q;drag.lx=e.clientX;drag.ly=e.clientY;bx=e.clientX-drag.x;by0=e.clientY-drag.y;vx=vy=0;if(drag.d>420&&pk<3){drag.d=0;poke()}};
